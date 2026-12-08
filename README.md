@@ -47,23 +47,21 @@ security-labs/
 ├── port-scanner/                # C++17 Multithreaded TCP Port Scanner & Banner Grabber
 │   ├── CMakeLists.txt
 │   ├── include/
-│   │   ├── banner_grabber.hpp
-│   │   ├── thread_pool.hpp
-│   │   └── utils.hpp
+│   │   └── scanner.hpp          # PortScanner API: scan_single_port, scan_range, to_json/to_csv
 │   ├── src/
-│   │   ├── banner_grabber.cpp
-│   │   ├── main.cpp
-│   │   ├── thread_pool.cpp
-│   │   └── utils.cpp
+│   │   ├── main.cpp             # CLI entrypoint
+│   │   └── scanner.cpp          # Socket handling, worker threads, banner grabbing
 │   ├── tests/
 │   │   └── test_scanner.cpp     # C++ socket test harness (6 test cases)
 │   └── README.md
 ├── log-analyzer/                # Python Log Incident Analyzer & Markdown Reporter
 │   ├── log_analyzer/
-│   │   ├── analyzer.py          # Threat heuristics (brute force, scanner UAs, traversal, SQLi)
+│   │   ├── ssh_parser.py        # Regex parser for SSH auth.log
+│   │   ├── nginx_parser.py      # Regex parser for Nginx access.log
+│   │   ├── rules.py             # Threat heuristics (brute force, scanner UAs, traversal, SQLi)
 │   │   ├── models.py            # Dataclasses for entries and incidents
-│   │   ├── parser.py            # Regex parsers for auth.log and nginx access.log
-│   │   └── reporter.py          # Markdown incident report generator
+│   │   ├── report.py            # Markdown incident report generator
+│   │   └── cli.py               # CLI entrypoint
 │   ├── sample_logs/             # Authentic synthetic sample logs
 │   │   ├── auth.log
 │   │   └── access.log
@@ -72,14 +70,15 @@ security-labs/
 │   └── README.md
 ├── hardening-auditor/           # Read-Only Linux Hardening & Configuration Checker
 │   ├── hardening_auditor/
-│   │   ├── auditor.py           # Core orchestrator and 0-100 score calculator
-│   │   ├── checks/              # Rules for SSH, file perms, ports, sudoers
-│   │   │   ├── file_permissions.py
-│   │   │   ├── open_ports.py
-│   │   │   ├── ssh_config.py
-│   │   │   └── sudo_config.py
+│   │   ├── engine.py            # Core orchestrator and 0-100 score calculator
+│   │   ├── rules/                # Rules for SSH, file perms, ports, sudoers
+│   │   │   ├── ssh.py
+│   │   │   ├── permissions.py
+│   │   │   ├── ports.py
+│   │   │   └── sudo.py
 │   │   ├── models.py
-│   │   └── reporter.py          # Terminal & Markdown report generator
+│   │   ├── remediation.py       # Non-destructive remediation plan / diff generator
+│   │   └── cli.py                # Terminal & Markdown report generator
 │   ├── tests/
 │   │   └── test_auditor.py      # 11 mock & unit tests (verifies read-only invariant)
 │   └── README.md
@@ -89,7 +88,8 @@ security-labs/
 │   │   ├── models.py
 │   │   ├── osv.py               # OSV.dev batch REST API client
 │   │   ├── parsers/             # requirements.txt and pom.xml parsers
-│   │   └── reporter.py          # Terminal tables and Markdown reports
+│   │   ├── sbom.py              # CycloneDX SBOM generation
+│   │   └── report.py            # Terminal tables and Markdown reports
 │   ├── sample_files/            # Sample manifests with known CVEs for verification
 │   │   ├── requirements.txt
 │   │   └── pom.xml
